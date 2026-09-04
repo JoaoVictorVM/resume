@@ -1,0 +1,225 @@
+%-------------------------------------------------------------------------------
+% João Victor Ventura Martins — Resume (English)
+%
+% Based on: https://github.com/adv-andrew/andrew-resume-template (MIT)
+% Compile with pdfLaTeX.
+%
+% To change the accent color, edit the RGB values of "accent" below.
+%-------------------------------------------------------------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+% --- Encoding and hyphenation --------------------------------------------------
+% inputenc stays on utf8 because of accented proper nouns (João, Poços de Caldas).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage{xcolor}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+% Sans-serif font (Helvetica). Comment both lines to go back to the serif default.
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\input{glyphtounicode}
+
+% --- Accent color --------------------------------------------------------------
+\definecolor{accent}{RGB}{0, 79, 144}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Margins -------------------------------------------------------------------
+% To gain vertical space and keep everything on one page, increase (in absolute
+% value) both topmargin and textheight together. E.g. -0.9in / 1.8in.
+% For more breathing room, reduce both: -0.7in / 1.4in.
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.8in}
+\addtolength{\textheight}{1.6in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\color{accent}
+}{}{0em}{}[\color{accent}\titlerule \vspace{-5pt}]
+
+% Makes the generated PDF machine-readable for applicant tracking systems (ATS).
+\pdfgentounicode=1
+
+%-------------------------------------------------------------------------------
+% Custom commands
+%-------------------------------------------------------------------------------
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+%---------- HEADING ----------
+\begin{center}
+    {\Huge \scshape \color{accent} João Victor Ventura Martins} \\ \vspace{2pt}
+    \small Software Engineer \\ \vspace{3pt}
+    \small
+    Cabo Verde, MG, Brazil $|$ +55 (35) 99809-5841 $|$
+    \href{mailto:jvmartinscv@gmail.com}{jvmartinscv@gmail.com} \\ \vspace{2pt}
+    \small
+    \href{https://linkedin.com/in/jvvmartins}{linkedin.com/in/jvvmartins} $|$
+    \href{https://github.com/JoaoVictorVM}{github.com/JoaoVictorVM} $|$
+    \href{https://joaovictorvm.github.io/}{joaovictorvm.github.io}
+\end{center}
+
+%---------- SUMMARY ----------
+\section{Summary}
+\small{
+Software Engineer focused on Go and React, building web applications with an emphasis on
+architecture, performance, scalability and maintainability. Experience across full-stack
+projects from system design to deployment, complemented by hands-on work in quality
+assurance and functional testing.
+}
+\vspace{-4pt}
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Quality Assurance Analyst (QA)}{Apr 2025 -- Present}
+    {Grupo SOITIC}{Poços de Caldas, Brazil}
+    \resumeItemListStart
+      \resumeItem{Functional analysis of new features, definition of implementation flows, and authoring of business rules and acceptance criteria}
+      \resumeItem{Planning and execution of complete and complex functional test suites, validating features across local and staging environments}
+      \resumeItem{Proposed improvements to system flows, screens and user experience (UI/UX), working preventively to ensure correct delivery to production}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Technical Support Assistant}{Nov 2023 -- Apr 2025}
+    {Grupo SOITIC}{Poços de Caldas, Brazil}
+    \resumeItemListStart
+      \resumeItem{Handled, logged and resolved technical incidents reported by system users, including database queries and data validation as required by operations}
+      \resumeItem{Applied technical troubleshooting flows to diagnose computer and network issues, including connectivity failures}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- PROJECTS ----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{\href{https://github.com/JoaoVictorVM/focuzen}{Focuzen}} $|$ \emph{Go, React, TypeScript, Tailwind CSS, Bubble Tea, Docker, GitHub Actions}}{}
+    \resumeItemListStart
+      \resumeItem{Minimalist focus app in a Go + React monorepo: a web screen with an audio player backed by debounced and cached YouTube search, and a terminal TUI with focus radio stations, both with i18n and light/dark themes}
+      \resumeItem{Go server built on chi embedding the SPA, distroless non-root Docker image, CI/CD with GitHub Actions and release-please, and architecture documentation using C4 diagrams and ADRs}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{\href{https://github.com/JoaoVictorVM/git-repo-rewind}{git-repo-rewind}} $|$ \emph{Go, Bubble Tea, Lip Gloss, go-git, go-enry}}{}
+    \resumeItemListStart
+      \resumeItem{Visual time machine for Git repositories in the terminal: four views synchronized by a shared time cursor (timeline, activity heatmap, branch DAG and language composition)}
+      \resumeItem{Three decoupled layers built on event sourcing: single-pass history extraction, a pure deterministic engine with instant scrubbing via binary search, and token-based theming in the renderer}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- ENGAGEMENT ----------
+\section{Engagement}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Personal Blog}{2026 -- Present}
+    {Author}{\href{https://joaovictorvm.github.io/blog}{joaovictorvm.github.io/blog}}
+    \resumeItemListStart
+      \resumeItem{Write technical articles on software engineering and security, covering topics such as observability in NestJS, the rewrite of the TypeScript compiler in Go, and supply-chain vulnerabilities in the npm ecosystem}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- SKILLS ----------
+\section{Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Frontend}{: React, Next.js, Tailwind CSS} \\
+    \textbf{Backend}{: Go, TypeScript (Node.js, Nest.js)} \\
+    \textbf{Databases}{: PostgreSQL, SQLite} \\
+    \textbf{DevOps and Tools}{: Docker, GitHub Actions, GoReleaser, Git, Figma} \\
+    \textbf{Testing}{: Jest, React Testing Library, Go testing, functional and manual testing} \\
+    \textbf{Languages}{: Portuguese (native), English (intermediate)}
+  }}
+\end{itemize}
+\vspace{-14pt}
+
+%---------- EDUCATION ----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {PUC Minas}{2022 -- Present}
+    {B.S. in Computer Science (in progress)}{}
+  \resumeSubheading
+    {Cruzeiro do Sul}{Present}
+    {B.S. in Cybersecurity (in progress)}{}
+  \resumeSubheading
+    {Pelicano}{2020 -- 2021}
+    {Technical Degree in Electronics}{}
+\resumeSubHeadingListEnd
+
+%---------- COURSES ----------
+\section{Courses and Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Rocketseat}{: NLW Operator and NLW Pocket (Full-Stack), Introduction to C\# and .NET, Scalable Microservices} \\
+    \textbf{Origamid}{: Front-end \& UX/UI Design, JavaScript, Advanced CSS (Flexbox, Grid, SASS), Tailwind CSS}
+  }}
+\end{itemize}
+\vspace{-14pt}
+
+\end{document}
