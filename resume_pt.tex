@@ -1,13 +1,14 @@
 %-------------------------------------------------------------------------------
-% João Victor Ventura Martins — Currículo (PT-BR, versão de uma página)
+% João Victor Ventura Martins — Currículo (PT-BR, uma página)
 %
 % Baseado em: https://github.com/adv-andrew/andrew-resume-template (MIT)
 % Compilar com pdfLaTeX.
 %
-% Para trocar a cor de destaque, edite o RGB de "accent" abaixo.
+% Monocromático: hierarquia só por tipografia (tamanho, negrito, versalete).
+% Ícones do cabeçalho: pacote fontawesome5 (já vem no Overleaf e no TeX Live).
 %-------------------------------------------------------------------------------
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 % --- Suporte a português: acentuação, codificação e hifenização -----------------
 \usepackage[utf8]{inputenc}
@@ -24,15 +25,13 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{tabularx}
+\usepackage{fontawesome5}
 
 % Fonte sem serifa (Helvetica). Comente as duas linhas para voltar à serifada.
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 
 \input{glyphtounicode}
-
-% --- Cor de destaque -----------------------------------------------------------
-\definecolor{accent}{RGB}{0, 79, 144}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -57,8 +56,8 @@
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large\color{accent}
-}{}{0em}{}[\color{accent}\titlerule \vspace{-5pt}]
+  \vspace{-4pt}\bfseries\scshape\raggedright\large
+}{}{0em}{}[\titlerule \vspace{-5pt}]
 
 % Garante que o PDF gerado seja legível por sistemas de triagem (ATS).
 \pdfgentounicode=1
@@ -78,21 +77,12 @@
     \end{tabular*}\vspace{-7pt}
 }
 
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
 \newcommand{\resumeProjectHeading}[2]{
     \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
+      \small#1 & \small#2 \\
     \end{tabular*}\vspace{-7pt}
 }
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -105,118 +95,97 @@
 \begin{document}
 
 %---------- CABEÇALHO ----------
+% A linha de título substitui o resumo profissional.
 \begin{center}
-    {\Huge \scshape \color{accent} João Victor Ventura Martins} \\ \vspace{2pt}
-    \small Software Engineer \\ \vspace{3pt}
-    \small
-    Cabo Verde -- MG $|$ (35) 99809-5841 $|$
-    \href{mailto:jvmartinscv@gmail.com}{jvmartinscv@gmail.com} \\ \vspace{2pt}
-    \small
-    \href{https://linkedin.com/in/jvvmartins}{linkedin.com/in/jvvmartins} $|$
-    \href{https://github.com/JoaoVictorVM}{github.com/JoaoVictorVM} $|$
-    \href{https://joaovictorvm.github.io/}{joaovictorvm.github.io}
+    {\LARGE \bfseries \scshape João Victor Ventura Martins} \\ \vspace{3pt}
+    \small Desenvolvedor Full Stack $|$ Go $\cdot$ TypeScript $\cdot$ React $\cdot$ Next.js \\ \vspace{3pt}
+    \footnotesize
+    \faMapMarker*~Cabo Verde, MG \enspace
+    \faPhone~(35) 99809-5841 \enspace
+    \href{mailto:jvmartinscv@gmail.com}{\faEnvelope~jvmartinscv@gmail.com} \enspace
+    \href{https://linkedin.com/in/jvvmartins}{\faLinkedin~jvvmartins} \enspace
+    \href{https://github.com/JoaoVictorVM}{\faGithub~JoaoVictorVM} \enspace
+    \href{https://joaovictorvm.github.io/}{\faGlobe~joaovictorvm.github.io}
 \end{center}
-
-%---------- RESUMO ----------
-\section{Resumo Profissional}
-\small{
-Software Engineer com foco em Go e React, desenvolvendo aplicações web com ênfase em
-arquitetura, performance, escalabilidade e manutenibilidade. Experiência em projetos
-fullstack completos, do design de sistema ao deploy, somada à vivência em controle de
-qualidade e testes funcionais.
-}
-\vspace{-4pt}
 
 %---------- EXPERIÊNCIA ----------
 \section{Experiência Profissional}
 \resumeSubHeadingListStart
 
   \resumeSubheading
-    {Quality Assurance Analyst (QA)}{04/2025 -- Atual}
-    {Grupo SOITIC}{Poços de Caldas/MG}
+    {Analista de Qualidade de Software (QA)}{04/2025 -- Atual}
+    {Grupo SOITIC}{Remoto}
     \resumeItemListStart
-      \resumeItem{Análise funcional de novas funcionalidades, definição de fluxos de implementação e elaboração de regras de negócio e critérios de aceitação}
-      \resumeItem{Planejamento e execução de testes funcionais completos e complexos, com validação em ambientes local e de homologação}
-      \resumeItem{Proposição de melhorias em fluxos de sistema, telas e experiência do usuário (UI/UX), atuando de forma preventiva para garantir a entrega correta em produção}
+      \resumeItem{Criei por iniciativa própria uma CLI em Go que escuta webhooks do GitHub, me avisa pelo Discord e aciona um agente de IA (Claude) que analisa cada relato da assistência comigo antes de gerar a Issue}
+      \resumeItem{Barrei mais de 170 problemas antes da produção testando cada entrega contra seus critérios de aceitação, em ambiente local e de homologação; mais de 130 entregas voltaram para correção antes do deploy}
+      \resumeItem{Validei mais de 370 funcionalidades e correções, cerca de 1 em cada 4 validações do time. No mesmo período, os relatos de correção vindos de usuários caíram cerca de 40\% (de 25 para 14 por mês)}
+      \resumeItem{Transformei mais de 120 relatos de usuários em Issues prontas para desenvolvimento, com regra de negócio e comportamento esperado documentados; 85\% já foram resolvidas}
+      \resumeItem{Escrevo regras de negócio e critérios de aceitação antes da implementação e proponho melhorias de UI/UX}
     \resumeItemListEnd
 
   \resumeSubheading
     {Assistente de Suporte Técnico}{11/2023 -- 04/2025}
     {Grupo SOITIC}{Poços de Caldas/MG}
     \resumeItemListStart
-      \resumeItem{Atendimento, registro e resolução de incidentes técnicos dos usuários do sistema, com manipulação e validação de dados em banco conforme necessidade operacional}
-      \resumeItem{Aplicação de fluxos técnicos para diagnóstico de problemas em computadores e rede, incluindo falhas de conectividade}
+      \resumeItem{Resolvi cerca de 90\% dos chamados sem escalar para o time de desenvolvimento}
+      \resumeItem{Validei e corrigi dados direto no banco com consultas SQL no SQL Server}
+      \resumeItem{Convidado para o time de QA após 1 ano e 6 meses, pelo histórico de investigação de problemas}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
 %---------- PROJETOS ----------
 \section{Projetos}
+{\small\textit{Seleção entre mais de 25 projetos pessoais em \href{https://github.com/JoaoVictorVM}{github.com/JoaoVictorVM}}}
+\vspace{-6pt}
 \resumeSubHeadingListStart
 
   \resumeProjectHeading
-    {\textbf{\href{https://github.com/JoaoVictorVM/focuzen}{Focuzen}} $|$ \emph{Go, React, TypeScript, Tailwind CSS, Bubble Tea, Docker, GitHub Actions}}{}
+    {\textbf{\href{https://github.com/JoaoVictorVM/gitcitybanner}{gitcitybanner}} $|$ \emph{TypeScript, Bun, Canvas API, Vercel Serverless, GitHub Actions}}{\href{https://gitcitybanner.vercel.app}{gitcitybanner.vercel.app}}
     \resumeItemListStart
-      \resumeItem{App de foco minimalista em monorepo Go + React: tela web com player de áudio e busca no YouTube (debounce e cache) e TUI no terminal com rádios de foco, ambas com i18n e tema claro/escuro}
-      \resumeItem{Servidor em Go com chi que embute a SPA, imagem Docker distroless sem root, CI/CD com GitHub Actions e release-please, e documentação de arquitetura em C4 e ADRs}
+      \resumeItem{Gerador de banner que transforma 365 dias de contribuições do GitHub numa cidade noturna (cada casa é um mês, cada janela um dia), exportado em PNG nos formatos do X e do LinkedIn}
+      \resumeItem{Função serverless que consome o calendário público do GitHub e normaliza os dados, com cache de 30 minutos, rate limit por IP, validação de entrada e erros tratados por tipo}
+      \resumeItem{Banner desenhado inteiro no navegador com Canvas API, sem enviar dados a servidor além da consulta inicial; testes automatizados e CI/CD com deploy contínuo na Vercel}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{\href{https://github.com/JoaoVictorVM/git-repo-rewind}{git-repo-rewind}} $|$ \emph{Go, Bubble Tea, Lip Gloss, go-git, go-enry}}{}
     \resumeItemListStart
-      \resumeItem{Máquina do tempo visual para repositórios Git no terminal: quatro visões sincronizadas por um cursor temporal comum (timeline, heatmap de atividade, DAG de branches e composição de linguagens)}
-      \resumeItem{Arquitetura em três camadas desacopladas com event sourcing: extração única do histórico, engine pura e determinística com navegação instantânea por busca binária, e renderização com temas por tokens}
+      \resumeItem{Máquina do tempo para repositórios Git no terminal: quatro visões sincronizadas por um cursor de tempo (timeline de commits, heatmap de atividade, árvore de branches e evolução de linguagens)}
+      \resumeItem{Arquitetura em camadas com event sourcing (extrator, motor de estado e renderização); o motor é puro, sem I/O, e usa busca binária e prefix sums para navegar no histórico instantaneamente}
+      \resumeItem{Temas por tokens de cor trocáveis em tempo de execução; distribuído via go install, funciona offline}
     \resumeItemListEnd
 
-\resumeSubHeadingListEnd
-
-%---------- ENGAJAMENTO ----------
-\section{Engajamento}
-\resumeSubHeadingListStart
-
-  \resumeSubheading
-    {Blog Pessoal}{2026 -- Atual}
-    {Autor}{\href{https://joaovictorvm.github.io/blog}{joaovictorvm.github.io/blog}}
+  \resumeProjectHeading
+    {\textbf{\href{https://github.com/JoaoVictorVM/focuzen}{Focuzen}} $|$ \emph{Go, chi, React, TypeScript, Tailwind CSS, Bubble Tea, Docker}}{\href{https://focuzen.onrender.com}{focuzen.onrender.com}}
     \resumeItemListStart
-      \resumeItem{Escrevo artigos técnicos sobre engenharia de software e segurança, abordando temas como observabilidade em NestJS, a reescrita do compilador TypeScript em Go e vulnerabilidades na cadeia de dependências do npm}
+      \resumeItem{App de foco num monorepo com duas frentes: tela web com player de áudio do YouTube e TUI no terminal}
+      \resumeItem{Dois módulos Go via go.work; o servidor em chi embute a SPA React (embed.FS) e faz proxy da API do YouTube}
+      \resumeItem{Testes unitários e E2E (Playwright), CI/CD com GitHub Actions e release-please, imagem Docker distroless sem root e arquitetura documentada em C4 e ADRs}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
-
-%---------- CONHECIMENTOS TÉCNICOS ----------
-\section{Habilidades}
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \small{\item{
-    \textbf{Frontend}{: React, Next.js, Tailwind CSS} \\
-    \textbf{Backend}{: Go, TypeScript (Node.js, Nest.js)} \\
-    \textbf{Banco de Dados}{: PostgreSQL, SQLite} \\
-    \textbf{DevOps e Ferramentas}{: Docker, GitHub Actions, GoReleaser, Git, Figma} \\
-    \textbf{Testes}{: Jest, React Testing Library, Go testing, testes funcionais e manuais} \\
-    \textbf{Idiomas}{: Português (nativo), Inglês (intermediário)}
-  }}
-\end{itemize}
-\vspace{-14pt}
 
 %---------- FORMAÇÃO ----------
 \section{Formação Acadêmica}
 \resumeSubHeadingListStart
-  \resumeSubheading
-    {PUC Minas}{2022 -- Atual}
-    {Graduação em Ciências da Computação}{}
-  \resumeSubheading
-    {Cruzeiro do Sul}{Atual}
-    {Graduação em Cibersegurança}{}
-  \resumeSubheading
-    {Pelicano}{2020 -- 2021}
-    {Técnico em Eletrônica}{}
+  \resumeProjectHeading{\textbf{PUC Minas} $|$ \emph{Graduação em Ciência da Computação}}{2022 -- Atual}
+  \resumeProjectHeading{\textbf{Cruzeiro do Sul Virtual} $|$ \emph{Graduação em Cibersegurança}}{08/2026 -- Atual}
+  \resumeProjectHeading{\textbf{Pelicano} $|$ \emph{Técnico em Eletrônica}}{2020 -- 2021}
 \resumeSubHeadingListEnd
 
-%---------- CURSOS ----------
-\section{Cursos e Certificações}
+%---------- COMPETÊNCIAS ----------
+\section{Competências}
 \begin{itemize}[leftmargin=0.15in, label={}]
   \small{\item{
-    \textbf{Rocketseat}{: NLW Operator e NLW Pocket (FullStack), Introdução ao C\# e .NET, Microsserviços Escaláveis} \\
-    \textbf{Origamid}{: Front-end \& UX/UI Design, JavaScript, CSS Avançado (Flexbox, Grid, SASS), Tailwind CSS}
+    \textbf{Back-end}{: Go, Node.js (NestJS), TypeScript} \\
+    \textbf{Front-end}{: React, Next.js, Tailwind CSS} \\
+    \textbf{Bancos de dados}{: PostgreSQL, SQL Server, SQLite} \\
+    \textbf{Arquitetura}{: Event Sourcing, Microsserviços, C4, ADRs} \\
+    \textbf{DevOps}{: Docker, GitHub Actions, CI/CD} \\
+    \textbf{Mensageria e observabilidade}{: RabbitMQ, OpenTelemetry} \\
+    \textbf{Idiomas}{: Português (nativo), Inglês (intermediário)} \\
+    \textbf{Cursos}{: Rocketseat (Microsserviços Escaláveis, NLW Full Stack), Origamid (Front-end e UX/UI Design)}
   }}
 \end{itemize}
 \vspace{-14pt}
